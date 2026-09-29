@@ -1,0 +1,16 @@
+//// starting scenario
+//// created from the animator on 2026-09-24 12:20
+scenario travelhiveScenario
+
+load Travelhive.asm
+
+check hasPermission(institutional_representative,liquidate_ddmo) = false;
+
+set sender := councilUser;
+set mOperation := GRANTPERM;
+set mPermission := liquidate_ddmo;
+set mEntity := ddmo_board_member;
+
+step
+
+check hasPermission(institutional_representative,liquidate_ddmo) = true;
